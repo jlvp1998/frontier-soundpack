@@ -551,7 +551,7 @@ function history_link(name, line, wc)
  
  local hmm=(messages[categories[current_category]][indices[categories[current_category]]]["message"])
   links={}
-  re=rex.new("(http|ftp|https)://([\\w_-]+(?:(?:\\.[\\w_-]+)+))([\\w.,@?^=%:/~+#-]*[\\w@?^=%/~+#-])?")
+  re=rex.new("(http|ftp|https)://([\\w_-]+(?:(?:\\.[\\w_-]+)+))([\\w.,@?^=%:/~+#&;!*$'()\\[\\]-]*[\\w@?^=%/~+#&;$\\[\\]-])?")
  n=re:gmatch(hmm,function(m, t)
   table.insert(links,m)
  end)
