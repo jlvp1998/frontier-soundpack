@@ -912,6 +912,7 @@ spmap = {
   ["soc/nutkick"] = "general/socials/nutkick.ogg",
   ["game/tile"] = "general/games/tile.ogg",
   ["game/cash"] = "general/games/cash.ogg",
+  ["gift/cash"] = "general/pp/cash.ogg",  -- cash gift (staff gifts)
   ["game/howl"] = "general/games/howl.ogg",
   ["game/bell"] = "general/games/bell.ogg",
   ["game/point"] = "general/games/point.ogg",
