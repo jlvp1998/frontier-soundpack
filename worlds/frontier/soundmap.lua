@@ -842,6 +842,7 @@ spmap = {
   ["cook/brew"] = "general/food and drink/liquid.ogg",
   ["cook/blend"] = "general/factory/pourmilk2.ogg",
   ["cook/mix"] = "general/factory/pourmilk1.ogg",
+  ["cook/pour"] = "general/factory/pourmilk1.ogg",  -- glass of milk
   ["cook/done"] = "general/misc/notify.ogg",
   ["cook/burn"] = "general/combat/armor/fire.ogg",
   ["xfer/progress"] = "vehicle/transfer.ogg",
