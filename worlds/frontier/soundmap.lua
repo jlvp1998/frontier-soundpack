@@ -13,6 +13,7 @@ spmap = {
   ["channel/otr"] = "general/comms/privooccom.ogg",
   ["channel/ooc"] = "general/comms/ooc.ogg",
   ["channel/newbie"] = "general/comms/newbie.ogg",
+  ["channel/sp"] = "general/comms/sp.ogg",  -- Soundpack channel
   ["notify/change"] = "general/comms/change.ogg",
   ["notify/announcement"] = "general/comms/announcement.ogg",
   ["assist/request"] = "general/comms/help.ogg",  -- a player asks staff for help
