@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="iso-8859-1"?>
 <!DOCTYPE muclient>
-<!-- Saved on Saturday, November 07, 2026, 10:01 PM -->
-<!-- MuClient version 4.94 -->
+<!-- Saved on Sunday, December 06, 2026, 7:32 PM -->
+<!-- MuClient version 5.07 -->
 <!-- Written by Nick Gammon -->
 <!-- Home Page: http://www.mushclient.com/ -->
 <muclient>
 <world
-   muclient_version="4.94"
+   muclient_version="5.07"
    world_file_version="15"
-   date_saved="2026-11-07 22:01:32"
+   date_saved="2026-12-06 19:32:40"
 
    command_stack_character=";"
    id="f777e3f2fe363e16bf8d154c"
@@ -17,6 +17,7 @@
    site="adultlife.chrisduffley.com"
    terminal_identification="mushclient"
 
+   arrows_change_history="y"
    auto_resize_minimum_lines="1"
    auto_resize_maximum_lines="20"
    chat_foreground_colour="red"
@@ -29,6 +30,8 @@
    enable_scripts="y"
    enable_timers="y"
    enable_triggers="y"
+   fade_output_opacity_percent="20"
+   fade_output_seconds="8"
    history_lines="1000"
    hyperlink_colour="#0080FF"
    input_background_colour="white"
@@ -66,36 +69,36 @@
 <!-- triggers -->
 
 <triggers
-   muclient_version="4.94"
+   muclient_version="5.07"
    world_file_version="15"
-   date_saved="2026-11-07 22:01:32"
+   date_saved="2026-12-06 19:32:40"
   >
 </triggers>
 
 <!-- aliases -->
 
 <aliases
-   muclient_version="4.94"
+   muclient_version="5.07"
    world_file_version="15"
-   date_saved="2026-11-07 22:01:32"
+   date_saved="2026-12-06 19:32:40"
   >
 </aliases>
 
 <!-- timers -->
 
 <timers
-   muclient_version="4.94"
+   muclient_version="5.07"
    world_file_version="15"
-   date_saved="2026-11-07 22:01:32"
+   date_saved="2026-12-06 19:32:40"
   >
 </timers>
 
 <!-- macros -->
 
 <macros
-   muclient_version="4.94"
+   muclient_version="5.07"
    world_file_version="15"
-   date_saved="2026-11-07 22:01:32"
+   date_saved="2026-12-06 19:32:40"
   >
 
   <macro name="up" type="send_now" >
@@ -187,18 +190,18 @@
 <!-- variables -->
 
 <variables
-   muclient_version="4.94"
+   muclient_version="5.07"
    world_file_version="15"
-   date_saved="2026-11-07 22:01:32"
+   date_saved="2026-12-06 19:32:40"
   >
 </variables>
 
 <!-- colours -->
 
 <colours
-   muclient_version="4.94"
+   muclient_version="5.07"
    world_file_version="15"
-   date_saved="2026-11-07 22:01:32"
+   date_saved="2026-12-06 19:32:40"
   >
 
 <ansi>
@@ -221,8 +224,8 @@
    <colour seq="3" rgb="lime" />
    <colour seq="4" rgb="yellow" />
    <colour seq="5" rgb="blue" />
-   <colour seq="6" rgb="magenta" />
-   <colour seq="7" rgb="cyan" />
+   <colour seq="6" rgb="fuchsia" />
+   <colour seq="7" rgb="aqua" />
    <colour seq="8" rgb="white" />
 
  </bold>
@@ -238,7 +241,7 @@
   <colour seq="6" name="Custom6" text="#FF80C0" back="black" />
   <colour seq="7" name="Custom7" text="red" back="black" />
   <colour seq="8" name="Custom8" text="#0080C0" back="black" />
-  <colour seq="9" name="Custom9" text="magenta" back="black" />
+  <colour seq="9" name="Custom9" text="fuchsia" back="black" />
   <colour seq="10" name="Custom10" text="#804040" back="black" />
   <colour seq="11" name="Custom11" text="#FF8040" back="black" />
   <colour seq="12" name="Custom12" text="teal" back="black" />
@@ -253,9 +256,9 @@
 <!-- keypad -->
 
 <keypad
-   muclient_version="4.94"
+   muclient_version="5.07"
    world_file_version="15"
-   date_saved="2026-11-07 22:01:32"
+   date_saved="2026-12-06 19:32:40"
   >
 
   <key name="0" >
@@ -367,9 +370,9 @@
 <!-- printing -->
 
 <printing
-   muclient_version="4.94"
+   muclient_version="5.07"
    world_file_version="15"
-   date_saved="2026-11-07 22:01:32"
+   date_saved="2026-12-06 19:32:40"
   >
 
 <ansi>
