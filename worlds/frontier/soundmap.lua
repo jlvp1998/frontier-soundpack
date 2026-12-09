@@ -664,6 +664,7 @@ spmap = {
   ["radio/chat"] = "general/comms/chat.ogg",
   ["walky/talk"] = "general/comms/transmit.ogg",
   ["radio/general"] = "general/comms/general.ogg",
+  ["radio/missions"] = "general/comms/missions.ogg",
   ["radio/intel"] = "general/comms/intel.ogg",
   ["radio/home"] = "general/comms/origins.ogg",
   ["radio/flight"] = "ships/flightcontrol/fc.ogg",
