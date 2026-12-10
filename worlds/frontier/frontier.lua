@@ -347,19 +347,8 @@ function sp_uppoll()
       if s and sp_mute ~= 1 then snd_play(s, 0, 0, sp_vol) end
       Note("A Starfall Frontier soundpack update is ready.")
       for i = 2, math.min(#lines, 16) do Note(lines[i]) end
-      -- Ask right away, like OpenMud (John Smith, 2026-12-10).
-      local msg = "A Starfall Frontier update for MUSHclient is ready."
-      if #lines > 1 then
-        local news = {}
-        for i = 2, math.min(#lines, 11) do table.insert(news, lines[i]) end
-        msg = msg .. "\n\nWhat's new:\n" .. table.concat(news, "\n")
-      end
-      msg = msg .. "\n\nUpdate now?"
-      if utils.msgbox(msg, "Starfall Frontier update", "yesno", "?", 1) == "yes" then
-        sp_update()
-      else
-        Note("Update skipped. Type mushupdate (or spupdate) when you want it.")
-      end
+      -- MUSHclient.exe itself asks Yes/No at startup now, so no box here.
+      Note("Type spupdate (or mushupdate) to get it.")
     elseif state == "uptodate" then
       sp_version()
       if not sp_upquiet then Note("Your Starfall Frontier soundpack is up to date.") end
@@ -439,8 +428,9 @@ function sp_help(name, line, wc)
   Note("  Alt+E stand up, Alt+D sit down, Alt+X sleep")
   Note("  spvol <0-100>   master volume       ambvol <0-100>  background volume")
   Note("  spmute          all sounds off or on (also Control+F12)")
-  Note("  mushupdate (or spupdate)  get the newest sounds and MUSHclient files")
-  Note("  mushcheck (or spcheck)    see if there is an update")
+  Note("  spupdate        get the newest sounds and soundpack files")
+  Note("  spcheck         see if there is a soundpack update")
+  Note("  mushupdate, mushcheck  MUSHclient commands (work in every world): update or check the whole client")
   Note("  links           the last 10 web links the game showed you")
   Note("  openlink [n]    open link n (or the newest) in your web browser")
 end

@@ -2,15 +2,16 @@
 # Gets new and changed files from GitHub (jlvp1998/frontier-soundpack).
 #   -Mode check   : just see if there's an update (runs hidden when you connect)
 #   -Mode update  : download what changed (the spupdate command)
-# When it finishes it writes updater\status.txt so the soundpack can tell you what happened.
-param([string]$Mode = "update")
+# When it finishes it writes updater\status.txt (or -StatusFile name) so the soundpack can tell you what happened.
+param([string]$Mode = "update", [string]$StatusFile = "status.txt")
 
 $ErrorActionPreference = "Stop"
 $Repo   = "jlvp1998/frontier-soundpack"
 $Branch = "main"
 $Here   = Split-Path -Parent $MyInvocation.MyCommand.Path
 $Root   = Split-Path -Parent $Here
-$Status = Join-Path $Here "status.txt"
+# MUSHclient.exe uses its own status file (status_client.txt) so it never reads the plugin's.
+$Status = Join-Path $Here ([IO.Path]::GetFileName($StatusFile))
 $Installed = Join-Path $Here "installed.txt"   # commit we last updated to
 $FileList  = Join-Path $Here "files.txt"       # files that commit had (to remove deleted ones)
 $SeenFile  = Join-Path $Here "seen.txt"        # newest commit whose "what's new" we already showed
