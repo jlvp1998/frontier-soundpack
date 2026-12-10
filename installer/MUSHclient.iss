@@ -40,7 +40,6 @@ OutputBaseFilename=MUSHclient-Setup
 Compression=lzma2/max
 SolidCompression=yes
 WizardStyle=modern
-SetupIconFile={#StagingDir}\mushclient.ico
 UninstallDisplayIcon={app}\MUSHclient.exe
 UninstallDisplayName={#AppName}
 CloseApplications=yes

@@ -17,7 +17,7 @@ if ($version -notmatch '^\d+\.\d+\.\d+$') { throw "installer\version.txt must ho
 
 # warn if the exe here isn't the committed one (the installer is built from HEAD)
 $dirty = git -C $root status --porcelain -- MUSHclient.exe
-if ($dirty) { Write-Warning 'MUSHclient.exe has changes that are not committed. The installer uses the COMMITTED one.' }
+if ($dirty) { Write-Warning "MUSHclient.exe here differs from the committed one (normal if it is running and the new one was committed with git hash-object). The installer uses the COMMITTED one." }
 
 if (Test-Path -LiteralPath $build) { Remove-Item -LiteralPath $build -Recurse -Force }
 [void](New-Item -ItemType Directory -Path $stage -Force)
@@ -26,7 +26,7 @@ if (Test-Path -LiteralPath $build) { Remove-Item -LiteralPath $build -Recurse -F
 $tar = Join-Path $build 'stage.tar'
 git -C $root archive --format=tar -o $tar HEAD -- . ':(exclude)worlds/frontier/sounds' ':(exclude)mudlet' ':(exclude)installer' ':(exclude).gitattributes' ':(exclude).gitignore'
 if ($LASTEXITCODE -ne 0) { throw 'git archive failed' }
-tar -xf $tar -C $stage
+& (Join-Path $env:SystemRoot "System32\tar.exe") -xf $tar -C $stage   # Windows tar (Git Bash tar reads C: as a host)
 if ($LASTEXITCODE -ne 0) { throw 'tar failed' }
 Remove-Item -LiteralPath $tar -Force
 
