@@ -14,3 +14,7 @@ updater/hashes.txt
 *.old
 updater/status_client.txt
 updater/seen.txt
+
+# MUSHclient installer build output and the version file it writes
+installer/build/
+client-version.txt

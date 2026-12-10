@@ -347,8 +347,8 @@ function sp_uppoll()
       if s and sp_mute ~= 1 then snd_play(s, 0, 0, sp_vol) end
       Note("A Starfall Frontier soundpack update is ready.")
       for i = 2, math.min(#lines, 16) do Note(lines[i]) end
-      -- MUSHclient.exe itself asks Yes/No at startup now, so no box here.
-      Note("Type spupdate (or mushupdate) to get it.")
+      -- MUSHclient.exe checks for program updates itself, so no box here.
+      Note("Type spupdate to get it.")
     elseif state == "uptodate" then
       sp_version()
       if not sp_upquiet then Note("Your Starfall Frontier soundpack is up to date.") end
@@ -428,9 +428,10 @@ function sp_help(name, line, wc)
   Note("  Alt+E stand up, Alt+D sit down, Alt+X sleep")
   Note("  spvol <0-100>   master volume       ambvol <0-100>  background volume")
   Note("  spmute          all sounds off or on (also Control+F12)")
-  Note("  spupdate        get the newest sounds and soundpack files")
+  Note("  spupdate        get new sounds and soundpack files")
   Note("  spcheck         see if there is a soundpack update")
-  Note("  mushupdate, mushcheck  MUSHclient commands (work in every world): update or check the whole client")
+  Note("  mushupdate      update the MUSHclient program itself (it closes, installs and starts again)")
+  Note("  mushcheck       see if there is a new MUSHclient program (also Help menu, Check for Updates)")
   Note("  links           the last 10 web links the game showed you")
   Note("  openlink [n]    open link n (or the newest) in your web browser")
 end

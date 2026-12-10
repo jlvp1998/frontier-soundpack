@@ -1,0 +1,2 @@
+- MUSHclient now updates itself with a real installer: mushupdate, mushcheck or Help, Check for Updates.
+- spupdate still gets new sounds and soundpack files.

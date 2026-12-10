@@ -4,12 +4,19 @@ Sounds for Frontier MOO at **adultlife.chrisduffley.com, port 4000**.
 
 ## For players
 
-1. Download the pack: [frontier-soundpack.zip](https://github.com/jlvp1998/frontier-soundpack/releases/latest/download/frontier-soundpack.zip).
+Easiest: download and run the installer, [MUSHclient-Setup.exe](https://github.com/jlvp1998/frontier-soundpack/releases/download/mushclient/MUSHclient-Setup.exe).
+It installs into a folder called Starfall Frontier MUSHclient in your user folder, makes a Start menu shortcut called Starfall Frontier (MUSHclient), and downloads the game sounds at the end.
+
+Or the zip:
+
+1. Download the pack: [frontier-soundpack.zip](https://github.com/jlvp1998/frontier-soundpack/releases/download/v1.0/frontier-soundpack.zip).
 2. Unzip it somewhere, like your Documents folder. You get a folder called Frontier Soundpack.
 3. Open `MUSHclient.exe` in that folder. The game opens and connects by itself.
 
-When you connect, the pack checks for updates. If there's one, it tells you. Type **spupdate** to get it.
+When you connect, the pack checks for new sounds. If there are some, it tells you. Type **spupdate** to get them.
 You can also close MUSHclient and run `updater\update.bat`.
+
+MUSHclient itself checks for a new version when it starts and asks if you want it. Type **mushcheck** to check, or **mushupdate** to update the program (it closes, installs the new version in the same folder and starts again). Help menu, Check for Updates does the same.
 
 Soundpack commands: `sphelp`, `spvol <0-100>`, `ambvol <0-100>`, `spmute`, `spcheck`, `spupdate`.
 
