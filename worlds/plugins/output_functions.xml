@@ -247,6 +247,35 @@ cline=1
 line=0
 mode={}
 end
+-- Output window keeps at most 5000 lines, like OpenMud: past that the oldest
+-- lines go so 4500 are left (John Smith, 2026-12-10).
+OUT_MAX = 5000
+OUT_KEEP = 4500
+out_count = nil
+function out_add(text)
+AppendToNotepad("output",text.."\r\n")
+if out_count == nil then
+local _, n = string.gsub(GetNotepadText("output") or "", "\n", "")
+out_count = n
+else
+out_count = out_count + 1
+end
+if out_count > OUT_MAX then
+local all = GetNotepadText("output") or ""
+local lines = {}
+for l in string.gmatch(all, "([^\n]*)\n") do
+table.insert(lines, l)
+end
+local first = #lines - OUT_KEEP + 1
+if first < 1 then first = 1 end
+local keep = {}
+for i = first, #lines do
+table.insert(keep, (string.gsub(lines[i], "\r$", "")))
+end
+ReplaceNotepad("output", table.concat(keep, "\r\n").."\r\n")
+out_count = #keep
+end
+end
 function OnPluginScreendraw(t,l,line)
 if(GetVariable("output")=="0") then
 return
@@ -254,7 +283,7 @@ end
 if(GetInfo(113)==false) then
 table.insert(msgbuffer,line)
 else
-AppendToNotepad("output",line.."\r\n")
+out_add(line)
 end
 end
 function OnPluginGetFocus()
@@ -263,7 +292,7 @@ return
 end
 if(#msgbuffer>0) then
 for i, buffered in ipairs(msgbuffer) do
-AppendToNotepad("output",buffered.."\r\n")
+out_add(buffered)
 end
 msgbuffer={}
 end
