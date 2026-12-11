@@ -9,7 +9,7 @@
 FrontierSP = FrontierSP or {}
 local SP = FrontierSP
 
-SP.pkgversion = "2.0"
+SP.pkgversion = "2.1"
 SP.pkgname = "FrontierSoundpack"
 SP.pkgurl = "https://raw.githubusercontent.com/jlvp1998/frontier-soundpack/main/mudlet/FrontierSoundpack.mpackage"
 SP.repo = "jlvp1998/frontier-soundpack"
@@ -404,7 +404,7 @@ end)
 trig([[^Soundpack is on\.$]], function() deleteLine() end)
 
 -- After logging in: turn the game's sounds on and say which soundpack this is.
-trig([[^(Welcome to the game .+!|Last connected .+|\*\*\* (Connected|Redirecting connection to new port) \*\*\*)$]], function()
+trig([[^(Welcome to the game .+!|Last connected .+|\*\*\* (Connected|Reconnected|Redirecting connection to new port) \*\*\*)$]], function()
   stopSounds({key = "frontier_intro", fadeaway = true, fadeout = 2000})
   if SP.sent then return end
   SP.sent = true
