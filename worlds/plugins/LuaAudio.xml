@@ -32,6 +32,22 @@
    sequence="100"
   >
 <send>
+-- Starfall Frontier: with its soundpack loaded, Control+F12 is the soundpack's own mute
+-- (spmute), which also stops new sounds, not just the ones playing now.
+local fsp = "b41ebfa1a04047bd9d50f4f6"
+if IsPluginInstalled(fsp) and GetPluginInfo(fsp, 17) then
+if (sounds==0) then
+sounds=1
+audio.volume(vol or 100,0)
+end
+CallPlugin(fsp, "sp_togglemute", "")
+if GetPluginVariable(fsp, "sp_mute") == "1" then
+Sound(GetInfo(67).."/sounds/luaaudio/off.ogg")
+else
+Sound(GetInfo(67).."/sounds/luaaudio/on.ogg")
+end
+return
+end
 if (sounds==0) then
 sounds=1
 Note("Sounds on.")
