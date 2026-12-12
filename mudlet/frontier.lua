@@ -9,7 +9,7 @@
 FrontierSP = FrontierSP or {}
 local SP = FrontierSP
 
-SP.pkgversion = "2.1"
+SP.pkgversion = "2.2"
 SP.pkgname = "FrontierSoundpack"
 SP.pkgurl = "https://raw.githubusercontent.com/jlvp1998/frontier-soundpack/main/mudlet/FrontierSoundpack.mpackage"
 SP.repo = "jlvp1998/frontier-soundpack"
@@ -406,8 +406,15 @@ trig([[^Soundpack is on\.$]], function() deleteLine() end)
 -- After logging in: turn the game's sounds on and say which soundpack this is.
 trig([[^(Welcome to the game .+!|Last connected .+|\*\*\* (Connected|Reconnected|Redirecting connection to new port) \*\*\*)$]], function()
   stopSounds({key = "frontier_intro", fadeaway = true, fadeout = 2000})
-  if SP.sent then return end
+  -- Sent again when you pick a character after the account login (the game starts each
+  -- character with sounds off), but not twice within a few seconds.
+  local l = line or getCurrentLine() or ""
+  local welcome = l:find("^Welcome to the game ") ~= nil
+  if SP.sent and not welcome and SP.senttime and os.time() - SP.senttime < 5 then return end
+  if welcome and SP.welcometime and os.time() - SP.welcometime < 2 then return end
+  if welcome then SP.welcometime = os.time() end
   SP.sent = true
+  SP.senttime = os.time()
   send("soundpack on", false)
   tempTimer(2, function() SP.sendversion() end)
 end)
