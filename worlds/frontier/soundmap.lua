@@ -92,6 +92,7 @@ spmap = {
   ["combat/hit"] = {"ships/combat/youhit1.ogg", "ships/combat/youhit2.ogg", "ships/combat/youhit3.ogg", "ships/combat/youhit4.ogg", "ships/combat/youhit5.ogg", "ships/combat/youhit6.ogg"},
   ["combat/hitus"] = {"ships/combat/otherhit1.ogg", "ships/combat/otherhit2.ogg", "ships/combat/otherhit3.ogg"},
   ["combat/explode"] = {"ships/combat/otherdestroyed1.ogg", "ships/combat/otherdestroyed2.ogg", "ships/combat/otherdestroyed3.ogg", "ships/combat/otherdestroyed4.ogg", "ships/combat/otherdestroyed5.ogg", "ships/combat/otherdestroyed6.ogg", "ships/combat/otherdestroyed7.ogg"},
+  ["ship/debrisgone"] = "ships/combat/otherdestroyed2.ogg",
   ["combat/towed"] = "ships/combat/shieldsfail.ogg",
   ["combat/repairloop"] = "vehicle/repairloop.ogg",  -- loops while crews repair the hull in space
   ["combat/repair"] = "vehicle/repairstop.ogg",
