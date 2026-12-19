@@ -239,6 +239,34 @@ for _, k in ipairs(sp_punct) do
     if ok and r == 0 then break end
   end
 end
+-- Your own keys (Justin Miller + Tim Jones): worlds\frontier\mykeys.txt, one key per line like
+--   F2 = say hello
+-- Loaded after the built-in keys, so yours win. The pack never ships this file, so spupdate never
+-- touches it. It is made with a short how-to the first time.
+local function sp_mykeys()
+  local file = packdir() .. "mykeys.txt"
+  local f = io.open(file, "r")
+  if not f then
+    local w = io.open(file, "w")
+    if w then
+      w:write("# Your own keys. One per line: key = command\n")
+      w:write("# Example: F2 = say hello\n")
+      w:write("# Keys: F1-F12, Ctrl+, Alt+, Shift+ and letters, Numpad0-9.\n")
+      w:write("# Updates never change this file. Lines starting with # are skipped.\n")
+      w:close()
+    end
+    return
+  end
+  for line in f:lines() do
+    if not string.match(line, "^%s*#") then
+      local key, cmd = string.match(line, "^%s*([^=]-)%s*=%s*(.-)%s*$")
+      if key and key ~= "" and cmd ~= "" then pcall(Accelerator, key, cmd) end
+    end
+  end
+  f:close()
+end
+sp_mykeys()
+
 -- Up and down arrows bring back what you typed before (command history). The world file had this off.
 SetOption("arrows_change_history", 1)
 
