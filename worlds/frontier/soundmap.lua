@@ -419,6 +419,8 @@ spmap = {
   ["shop/buy"] = "general/misc/cash-register-antiq-bell-op.ogg",
   ["shop/sell"] = "general/misc/cashcheck.ogg",
   ["shop/upgrade"] = "ships/misc/installing.ogg",
+  ["install/work"] = {"general/factory/build1.ogg", "general/factory/build2.ogg", "general/factory/build3.ogg", "general/factory/build4.ogg", "general/factory/build5.ogg", "general/factory/build6.ogg"},  -- crews fitting an upgrade to a ship or vehicle
+  ["install/done"] = "vehicle/repairstop.ogg",  -- upgrade fitted
   ["shop/vehicle"] = "vehicle/chirponce.ogg",
 
   -- ground jobs
