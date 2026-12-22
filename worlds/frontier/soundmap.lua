@@ -439,6 +439,24 @@ spmap = {
   ["amb/school"] = "ambiances/library.ogg",  -- town schools
   ["amb/skydeck"] = "ambiances/inthesky.ogg",  -- Jupiter and Saturn town decks and sky bridges
 
+  -- Earth flights (Earth Central Spaceport <-> New Harbor City) and the ocean liner (New York <-> New Harbor City)
+  ["plane/announce"] = "general/trains/announcement.ogg",  -- chime before an airport or captain's announcement
+  ["plane/doorsopen"] = {"general/jets/jetdooropen.ogg", "general/jets/doorsopen.ogg"},
+  ["plane/doorsclose"] = "general/jets/doorsclosed.ogg",
+  ["plane/going"] = "general/jets/jetgoing.ogg",  -- a plane taxis to or away from the gate
+  ["plane/takeoff"] = "general/jets/jettakeoff.ogg",
+  ["plane/beginland"] = "general/jets/jetbeginland.ogg",  -- the captain starts the descent
+  ["plane/approach"] = "general/jets/jetapproach.ogg",
+  ["plane/land"] = "general/jets/jetland.ogg",  -- touchdown
+  ["amb/plane"] = "general/jets/jetflight.ogg",  -- inside the plane cabins
+  ["amb/airport"] = "ambiances/lobby.ogg",  -- air terminals and gates
+  ["liner/horn"] = "vehicle/horn.ogg",  -- the ocean liner's horn
+  ["liner/castoff"] = "vehicle/boatstart.ogg",  -- the liner casts off and moves away from the pier
+  ["liner/announce"] = "general/trains/announcement.ogg",  -- chime before a liner announcement
+  ["amb/liner"] = "ambiances/beach.ogg",  -- the liner decks, sea and wind
+  ["amb/harbor"] = "ambiances/river2.ogg",  -- New York Harbor and the liner piers
+  ["amb/terminal"] = "ambiances/hall.ogg",  -- ocean liner terminals
+
   -- ground jobs
   ["jobs/collect"] = "activities/trash collection/scoop.ogg",
   ["jobs/collect_done"] = "activities/trash collection/crunch.ogg",
