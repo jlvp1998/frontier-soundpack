@@ -423,6 +423,22 @@ spmap = {
   ["install/done"] = "vehicle/repairstop.ogg",  -- upgrade fitted
   ["shop/vehicle"] = "vehicle/chirponce.ogg",
 
+  -- planet railways (trains)
+  ["train/announce"] = "general/trains/announcement.ogg",  -- station chime before a speaker announcement
+  ["train/arrive"] = "general/trains/arrive.ogg",  -- a train pulls in, or thunders past on the tracks
+  ["train/doorsopen"] = {"general/trains/doorsopen.ogg", "general/trains/doorsopen2.ogg"},
+  ["train/doorsclose"] = {"general/trains/doorsclosed.ogg", "general/trains/doorsclosed2.ogg"},
+  ["train/leave"] = "general/trains/leave2.ogg",  -- a train pulls out of the station (platform)
+  ["train/start"] = "general/trains/start.ogg",  -- inside the train, moving off
+  ["train/stop"] = "general/trains/stop.ogg",  -- inside the train, braking at a station
+  ["train/loop"] = "general/trains/loop.ogg",  -- rolling sound inside a moving train (loop id train)
+  ["amb/train"] = "general/trains/trainamb.ogg",  -- inside a train car
+  ["amb/trainstation"] = "ambiances/hall.ogg",  -- station ticket halls
+  ["amb/railway"] = "ambiances/road.ogg",  -- railway track rooms
+  ["amb/chapel"] = "ambiances/cathedral.ogg",  -- town chapels, shrines and temples
+  ["amb/school"] = "ambiances/library.ogg",  -- town schools
+  ["amb/skydeck"] = "ambiances/inthesky.ogg",  -- Jupiter and Saturn town decks and sky bridges
+
   -- ground jobs
   ["jobs/collect"] = "activities/trash collection/scoop.ogg",
   ["jobs/collect_done"] = "activities/trash collection/crunch.ogg",
