@@ -19,10 +19,12 @@ function OnPluginListChanged()
 end
 
 -- MUSHclient's Tip of the Day stays off (the bundle has no tips file).
+-- Tip_StartUp 1 means "don't show tips at startup" (TipDlg.cpp stores !m_bStartup).
 pcall(function()
   local db = sqlite3.open(GetInfo(82))
   if db then
-    db:exec("UPDATE control SET value = 0 WHERE name = 'Tip_StartUp'")
+    db:exec("DELETE FROM control WHERE name = 'Tip_StartUp'")
+    db:exec("INSERT INTO control (name, value) VALUES ('Tip_StartUp', 1)")
     db:close()
   end
 end)
