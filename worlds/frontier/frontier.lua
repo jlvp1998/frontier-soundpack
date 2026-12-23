@@ -18,6 +18,15 @@ function OnPluginListChanged()
   ppi = PPI.Load(AUDIO_ID)
 end
 
+-- MUSHclient's Tip of the Day stays off (the bundle has no tips file).
+pcall(function()
+  local db = sqlite3.open(GetInfo(82))
+  if db then
+    db:exec("UPDATE control SET value = 0 WHERE name = 'Tip_StartUp'")
+    db:close()
+  end
+end)
+
 local function snd_play(file, loop, pan, vol)
   local a = audio()
   if not a then return nil end
