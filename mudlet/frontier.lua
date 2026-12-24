@@ -9,7 +9,7 @@
 FrontierSP = FrontierSP or {}
 local SP = FrontierSP
 
-SP.pkgversion = "2.4"
+SP.pkgversion = "2.5"
 SP.pkgname = "FrontierSoundpack"
 SP.pkgurl = "https://raw.githubusercontent.com/jlvp1998/frontier-soundpack/main/mudlet/FrontierSoundpack.mpackage"
 SP.repo = "jlvp1998/frontier-soundpack"
@@ -526,9 +526,13 @@ local keylist = {
 }
 -- Number pad keys with Num Lock off: End Down PageDown Left Clear Right Home Up PageUp.
 local padoff = {0x01000011, 0x01000015, 0x01000017, 0x01000012, 0x0100000B, 0x01000014, 0x01000010, 0x01000013, 0x01000016}
+-- On a Mac, Qt marks the arrow keys as keypad keys and Macs have no Num Lock,
+-- so the Num Lock off keys would catch the arrows. Skip them there.
+local okos, osname = pcall(getOS)
+local onmac = okos and type(osname) == "string" and (osname == "mac" or osname == "macos" or osname:find("mac") ~= nil)
 for n = 1, 9 do
   table.insert(keylist, {PAD, CH(tostring(n)), "mpilot " .. n})
-  table.insert(keylist, {PAD, padoff[n], "mpilot " .. n})
+  if not onmac then table.insert(keylist, {PAD, padoff[n], "mpilot " .. n}) end
   table.insert(keylist, {ALT, CH(tostring(n)), "mpilot " .. n})
 end
 for _, k in ipairs(keylist) do
