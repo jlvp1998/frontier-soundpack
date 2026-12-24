@@ -9,7 +9,7 @@
 FrontierSP = FrontierSP or {}
 local SP = FrontierSP
 
-SP.pkgversion = "2.3"
+SP.pkgversion = "2.4"
 SP.pkgname = "FrontierSoundpack"
 SP.pkgurl = "https://raw.githubusercontent.com/jlvp1998/frontier-soundpack/main/mudlet/FrontierSoundpack.mpackage"
 SP.repo = "jlvp1998/frontier-soundpack"
@@ -271,8 +271,14 @@ end
 SP.amb, SP.ambvol, SP.ambon = nil, 40, false
 SP.loops = {}
 
+-- Each background gets its own key (frontier_amb_N): on Mudlet 5.1.2 a new background
+-- played with the same key as the one just stopped kept the old one going (Kevin Roberts 2026-12-24).
+SP.ambkey = nil
+
 function SP.stopamb()
+  if SP.ambkey then stopSounds({key = SP.ambkey}) end
   stopSounds({key = "frontier_amb"})
+  SP.ambkey = nil
   SP.ambon = false
 end
 
@@ -280,9 +286,13 @@ function SP.startamb(name, vol)
   SP.stopamb()
   SP.amb, SP.ambvol = name, vol or SP.ambvol or 40
   if SP.settings.mute or name == "none" or name == "" or SP.ambvol <= 0 then return end
+  SP.ambn = ((SP.ambn or 0) % 100000) + 1
+  local k = "frontier_amb_" .. SP.ambn
   SP.getsound(name, function(f)
     if f and SP.amb == name and not SP.ambon and not SP.settings.mute then
-      play(f, SP.ambvol, -1, "frontier_amb")
+      if SP.ambkey then stopSounds({key = SP.ambkey}) end
+      play(f, SP.ambvol, -1, k)
+      SP.ambkey = k
       SP.ambon = true
     end
   end)
@@ -335,7 +345,7 @@ function SP.tag(kind, arg)
       -- same background, new volume: change it without restarting when Mudlet can
       SP.ambvol = v
       if v <= 0 then SP.stopamb()
-      elseif not (SP.ambon and setvol("frontier_amb", v)) then SP.startamb(n, v) end
+      elseif not (SP.ambon and SP.ambkey and setvol(SP.ambkey, v)) then SP.startamb(n, v) end
     elseif not SP.ambon then
       SP.startamb(n, v)
     end
