@@ -9,7 +9,7 @@
 FrontierSP = FrontierSP or {}
 local SP = FrontierSP
 
-SP.pkgversion = "2.2"
+SP.pkgversion = "2.3"
 SP.pkgname = "FrontierSoundpack"
 SP.pkgurl = "https://raw.githubusercontent.com/jlvp1998/frontier-soundpack/main/mudlet/FrontierSoundpack.mpackage"
 SP.repo = "jlvp1998/frontier-soundpack"
@@ -321,7 +321,11 @@ function SP.tag(kind, arg)
     local asked = os.time()
     SP.getsound(n, function(f)
       -- a sound that took too long to download is skipped this time (it's there next time)
-      if f and os.time() - asked <= 4 and not SP.settings.mute then play(f, v or 100, 1) end
+      -- Each one-shot sound gets its own key: Mudlet's stopSounds({key = "frontier_amb"}) also stops
+      -- every sound that has NO key, so a background change right after a sound (ship power up/down)
+      -- cut it off at once (Kevin Roberts 2026-12-24).
+      SP.fxn = ((SP.fxn or 0) % 100000) + 1
+      if f and os.time() - asked <= 4 and not SP.settings.mute then play(f, v or 100, 1, "frontier_fx_" .. SP.fxn) end
     end)
   elseif kind == "amb" then
     local n, v = splitvol(arg)
