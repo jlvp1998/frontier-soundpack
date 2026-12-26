@@ -958,4 +958,14 @@ spmap = {
   ["game/howl"] = "general/games/howl.ogg",
   ["game/bell"] = "general/games/bell.ogg",
   ["game/point"] = "general/games/point.ogg",
+  -- weather (a loop with id weather, beside the room ambience)
+  ["amb/wx_rain"] = "general/weather/lightrain.ogg",  -- rain outdoors
+  ["amb/wx_pour"] = "general/weather/pouringrain.ogg",  -- severe storms and heavy rain outdoors
+  ["amb/wx_wind"] = "general/weather/harshwind.ogg",  -- blizzards and sandstorms outdoors
+  ["amb/wx_snow"] = "general/weather/winddwelling.ogg",  -- snow outdoors
+  ["amb/wx_hail"] = "general/weather/hail.ogg",  -- hail outdoors
+  ["amb/wx_sleet"] = "general/weather/sleet.ogg",  -- sleet outdoors
+  ["amb/wx_window"] = "general/weather/rainonwindows.ogg",  -- indoors while it rains outside
+  ["wx/thunder"] = {"general/weather/thunder.ogg", "general/weather/thunderboom.ogg", "general/weather/thunderhuge.ogg", "general/weather/thunder_large_crack_se.ogg"},  -- thunder in storms
+  ["alert/wea"] = "general/weather/wea_alert.ogg",  -- Wireless Emergency Alert tone (853 + 960 Hz, made for the game)
 }
