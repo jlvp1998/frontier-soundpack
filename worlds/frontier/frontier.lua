@@ -61,6 +61,7 @@ sp_mute = getnum("sp_mute", 0)      -- 1 = all sounds off
 sp_music = getnum("sp_music", 50)   -- intro music volume, 0 to 100 (set from the game's F2 menu: Music)
 amb_id = nil
 amb_name = nil
+sp_shots = {}                       -- one-shot sounds that may still be playing (stopped by spmute)
 
 local function packdir()
   return string.gsub(GetInfo(56), "[\\/]+$", "") .. "\\worlds\\frontier\\"
@@ -137,7 +138,14 @@ function sp_tag(name, line, wc)
     if sp_mute == 1 then return end
     local n, v = splitvol(arg)
     local f = findsound(n)
-    if f then snd_play(f, 0, 0, v or sp_vol) end
+    if f then
+      -- kept so spmute / Control+F12 also stops a sound that's still playing, like the rift sound (Raznicof)
+      local h = snd_play(f, 0, 0, v or sp_vol)
+      if h then
+        table.insert(sp_shots, h)
+        if #sp_shots > 40 then table.remove(sp_shots, 1) end
+      end
+    end
   elseif kind == "amb" then
     local n, v = splitvol(arg)
     if n ~= amb_name then
@@ -492,6 +500,8 @@ function sp_togglemute(name, line, wc)
   if sp_mute == 1 then
     stopamb()
     stoploops()
+    for _, h in ipairs(sp_shots) do snd_stop(h) end
+    sp_shots = {}
     Note("Sounds muted.")
   else
     local cur = amb_name
