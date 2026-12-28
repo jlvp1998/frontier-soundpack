@@ -176,6 +176,13 @@ function sp_tag(name, line, wc)
     local id = arg:match("^(%S+)")
     if id and sp_loops[id] then snd_stop(sp_loops[id]) end
     if id then sp_loops[id] = nil end
+  elseif kind == "stereo" then
+    -- "#$#sp stereo <player page link>" / "#$#sp stereo stop": the ship and vehicle stereo (Raznicof 2026-12-27).
+    if arg == "stop" or arg == "" then
+      sp_stereo("stop")
+    elseif sp_mute ~= 1 then
+      sp_stereo(arg)
+    end
   elseif kind == "ping" then
     -- "#$#sp ping <token>": the lag command; answer straight away so the game can time it.
     SendNoEcho("soundpack pong " .. (arg or ""))
@@ -192,6 +199,37 @@ function sp_tag(name, line, wc)
       SetVariable("sp_music", tostring(sp_music))
       SaveState()
     end
+  end
+end
+
+-- The stereo plays in stereo\sfstereo.exe, a small window that never takes the keyboard.
+-- Only links to the game's own player page are sent to it.
+sp_stereo_on = false
+function sp_stereo(what)
+  local dir = string.gsub(GetInfo(56), "[\\/]+$", "") .. "\\stereo\\"
+  local exe = dir .. "sfstereo.exe"
+  if not exists(exe) then
+    if what ~= "stop" and what ~= "quit" then Note("The stereo needs a soundpack update. Type spupdate.") end
+    return
+  end
+  if what == "stop" or what == "quit" then
+    if not sp_stereo_on then return end
+    sp_stereo_on = false
+    utils.shellexecute(exe, what, dir, "open", 0)
+    return
+  end
+  if not what:match("^https://adultlife%.chrisduffley%.com/starfallfrontier/radio/") then return end
+  sp_stereo_on = true
+  os.remove(dir .. "missing.txt")
+  utils.shellexecute(exe, '"' .. what .. '"', dir, "open", 0)
+  DoAfterSpecial(8, "sp_stereocheck()", sendto.script)
+end
+
+function sp_stereocheck()
+  local dir = string.gsub(GetInfo(56), "[\\/]+$", "") .. "\\stereo\\"
+  if exists(dir .. "missing.txt") then
+    os.remove(dir .. "missing.txt")
+    Note("The stereo needs the Microsoft Edge WebView2 Runtime. You can get it free from Microsoft.")
   end
 end
 
@@ -333,6 +371,7 @@ function OnPluginDisconnect()
   stoploops()
   amb_name = nil
   if intro_id then snd_stop(intro_id) intro_id = nil end
+  if sp_stereo_on then sp_stereo("quit") end
 end
 
 Note("Starfall Frontier soundpack loaded. Type sphelp for its commands.")
@@ -502,6 +541,7 @@ function sp_togglemute(name, line, wc)
     stoploops()
     for _, h in ipairs(sp_shots) do snd_stop(h) end
     sp_shots = {}
+    sp_stereo("stop")
     Note("Sounds muted.")
   else
     local cur = amb_name

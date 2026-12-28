@@ -19,3 +19,7 @@ updater/seen.txt
 installer/build/
 client-version.txt
 worlds/frontier/mykeys.txt
+
+# Stereo browser data and notes made while it runs
+stereo/webdata/
+stereo/missing.txt

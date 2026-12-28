@@ -1,0 +1,1 @@
+Starfall Stereo for MUSHclient. The Frontier plugin starts sfstereo.exe when a ship or vehicle stereo plays. Source: sfstereo-src (Program.cs). Uses the Microsoft Edge WebView2 SDK (BSD-style license, Microsoft).
