@@ -9,7 +9,7 @@
 FrontierSP = FrontierSP or {}
 local SP = FrontierSP
 
-SP.pkgversion = "2.5"
+SP.pkgversion = "2.6"
 SP.pkgname = "FrontierSoundpack"
 SP.pkgurl = "https://raw.githubusercontent.com/jlvp1998/frontier-soundpack/main/mudlet/FrontierSoundpack.mpackage"
 SP.repo = "jlvp1998/frontier-soundpack"
@@ -321,6 +321,35 @@ function SP.stoploops(forget)
   if forget then SP.loops = {} end
 end
 
+-- Ship and vehicle stereo (#$#sp stereo <radio page link> | stop, Raznicof 2026-12-28).
+-- Starfall Mudlet 1.0.4+ has sfStereoPlay/sfStereoStop built in: radio stations and song files
+-- play there. YouTube and SoundCloud links come in a later Starfall Mudlet update.
+local function urldecode(s)
+  return (s:gsub("%+", " "):gsub("%%(%x%x)", function(h) return string.char(tonumber(h, 16)) end))
+end
+
+function SP.stereoplay()
+  if not sfStereoPlay then return end
+  if sfStereoStop then sfStereoStop() end
+  local l = SP.stereolink
+  if not l or SP.settings.mute then return end
+  local q = {}
+  for k, v in (l:match("%?(.*)$") or ""):gmatch("([^&=]+)=([^&]*)") do q[k] = urldecode(v) end
+  local src = q.url or q.file
+  if not src or not src:find("^https?://") then return end
+  pcall(sfStereoPlay, src, tonumber(q.v) or SP.settings.music or 60, q.file and tonumber(q.t) or 0)
+end
+
+function SP.stereo(arg)
+  arg = (arg or ""):match("^%s*(.-)%s*$")
+  if arg:find("^https://adultlife%.chrisduffley%.com/starfallfrontier/radio/") then
+    SP.stereolink = arg
+  else
+    SP.stereolink = nil
+  end
+  SP.stereoplay()
+end
+
 -- One hidden sound line from the game.
 function SP.tag(kind, arg)
   arg = arg or ""
@@ -377,6 +406,8 @@ function SP.tag(kind, arg)
   elseif kind == "ping" then
     -- the lag command: answer straight away so the game can time it
     send("soundpack pong " .. arg, false)
+  elseif kind == "stereo" then
+    SP.stereo(arg)
   elseif kind == "hello" then
     SP.amb = nil
   elseif kind == "reload" then
@@ -490,6 +521,8 @@ handler("sysDisconnectionEvent", function()
   SP.stoploops(true)
   SP.amb = nil
   stopSounds({key = "frontier_intro"})
+  SP.stereolink = nil
+  if sfStereoStop then sfStereoStop() end
 end)
 
 -- Uninstalling: remove the triggers, keys and sounds.
@@ -552,10 +585,12 @@ function SP.togglemute()
     SP.stopamb()
     SP.stoploops(false)
     stopSounds({tag = "frontier"})
+    if sfStereoStop then sfStereoStop() end
     note("Sounds muted.")
   else
     if SP.amb then SP.startamb(SP.amb, SP.ambvol) end
     for id, l in pairs(SP.loops) do SP.startloop(id, l.name, l.vol) end
+    SP.stereoplay()
     note("Sounds on.")
   end
 end
