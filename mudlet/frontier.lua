@@ -9,7 +9,7 @@
 FrontierSP = FrontierSP or {}
 local SP = FrontierSP
 
-SP.pkgversion = "2.6"
+SP.pkgversion = "2.7"
 SP.pkgname = "FrontierSoundpack"
 SP.pkgurl = "https://raw.githubusercontent.com/jlvp1998/frontier-soundpack/main/mudlet/FrontierSoundpack.mpackage"
 SP.repo = "jlvp1998/frontier-soundpack"
@@ -323,21 +323,36 @@ end
 
 -- Ship and vehicle stereo (#$#sp stereo <radio page link> | stop, Raznicof 2026-12-28).
 -- Starfall Mudlet 1.0.4+ has sfStereoPlay/sfStereoStop built in: radio stations and song files
--- play there. YouTube and SoundCloud links come in a later Starfall Mudlet update.
+-- play there. Starfall Mudlet 1.0.5+ also has sfStereoPage: YouTube, SoundCloud and playlists
+-- play in its small web player window (the game's own player page).
 local function urldecode(s)
   return (s:gsub("%+", " "):gsub("%%(%x%x)", function(h) return string.char(tonumber(h, 16)) end))
 end
 
 function SP.stereoplay()
-  if not sfStereoPlay then return end
-  if sfStereoStop then sfStereoStop() end
+  if not sfStereoPlay and not sfStereoPage then return end
   local l = SP.stereolink
-  if not l or SP.settings.mute then return end
+  if not l or SP.settings.mute then
+    if sfStereoStop then sfStereoStop() end
+    return
+  end
   local q = {}
   for k, v in (l:match("%?(.*)$") or ""):gmatch("([^&=]+)=([^&]*)") do q[k] = urldecode(v) end
+  local vol = tonumber(q.v) or SP.settings.music or 60
   local src = q.url or q.file
-  if not src or not src:find("^https?://") then return end
-  pcall(sfStereoPlay, src, tonumber(q.v) or SP.settings.music or 60, q.file and tonumber(q.t) or 0)
+  if src and src:find("^https?://") and sfStereoPlay then
+    -- sfStereoPlay stops the web player itself (1.0.5+); 1.0.4 has only this one
+    if not sfStereoPage and sfStereoStop then sfStereoStop() end
+    pcall(sfStereoPlay, src, vol, q.file and tonumber(q.t) or 0)
+  elseif sfStereoPage and (q.yt or q.ids or q.sc or q.list) then
+    local ok, res, err = pcall(sfStereoPage, l, vol)
+    if ok and not res and err and SP.stereowarned ~= err then
+      SP.stereowarned = err
+      note(err)
+    end
+  elseif sfStereoStop then
+    sfStereoStop()
+  end
 end
 
 function SP.stereo(arg)
