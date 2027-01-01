@@ -453,6 +453,33 @@ function sp_uppoll()
   end
 end
 
+-- Trigger: channel lines go into the Channel History plugin's buffers (Alt+Right/Left picks
+-- a buffer, Alt+1..0 and Alt+Up/Down read it). "All" gets every one, like the iPhone app.
+-- Nothing filed them before, so Alt+Right only said no categories (Raznicof 2027-01-01).
+local HIST = "6000a4c6f0e71d31fecf523d"
+
+function sp_hist(name, line, wc)
+  if not IsPluginInstalled(HIST) then return end
+  local cat = string.match(line, "^%[([A-Z][A-Za-z0-9' %-]*)%]")
+  if cat then
+    cat = string.gsub(cat, "%s+$", "")
+  elseif string.find(line, "^New text from ") then
+    cat = "Texts"
+  else
+    cat = "Pages"
+  end
+  if cat == "" then return end
+  local function add(c)
+    -- An old Channel History plugin (not reloaded since spupdate) has no hist_add yet:
+    -- fall back to its history_add alias.
+    if CallPlugin(HIST, "hist_add", c, line) ~= 0 and string.find(c, "^[%w ]+$") then
+      Execute("history_add " .. c .. "=" .. string.gsub(line, ";", ","))
+    end
+  end
+  add("All")
+  if cat ~= "All" then add(cat) end
+end
+
 -- Alias: spupdate
 function sp_update(name, line, wc)
   Note("Updating the Starfall Frontier soundpack. A window will show what it's downloading.")

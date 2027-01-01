@@ -359,8 +359,14 @@ function history_add(name, line, wc)
  end
 end
 
+-- The Starfall Frontier soundpack calls this for each channel line (Raznicof 2027-01-01:
+-- Alt+Right said no categories, nothing was ever filed).
+function hist_add(cat, msg)
+ history_add("", "", {cat, msg})
+end
+
 -- helper function to say stuff
-function say(x) 
+function say(x)
  if(GetVariable("tts")=="1") then
   Execute("tts_interrupt " .. x)
  else
