@@ -9,7 +9,7 @@
 FrontierSP = FrontierSP or {}
 local SP = FrontierSP
 
-SP.pkgversion = "2.7"
+SP.pkgversion = "2.8"
 SP.pkgname = "FrontierSoundpack"
 SP.pkgurl = "https://raw.githubusercontent.com/jlvp1998/frontier-soundpack/main/mudlet/FrontierSoundpack.mpackage"
 SP.repo = "jlvp1998/frontier-soundpack"
@@ -540,6 +540,32 @@ handler("sysDisconnectionEvent", function()
   if sfStereoStop then sfStereoStop() end
 end)
 
+-- Auto retyping (Justin 2026-12-31, like OpenMud and the other clients, on by default):
+-- pressing Enter on an empty command line sends the last command again.
+-- autotype turns it off or on.
+if SP.settings.autotype == nil then SP.settings.autotype = true end
+SP.lasttyped = SP.lasttyped or ""
+handler("sysDataSendRequest", function(_, cmd)
+  cmd = cmd or ""
+  if cmd:match("^%s*$") then
+    if SP.settings.autotype and SP.lasttyped ~= "" then
+      denyCurrentSend()
+      send(SP.lasttyped)
+    end
+  else
+    SP.lasttyped = cmd
+  end
+end)
+
+alias([[^autotype(?: (on|off))?$]], function()
+  local w = matches[2]
+  if w == "on" then SP.settings.autotype = true
+  elseif w == "off" then SP.settings.autotype = false
+  else SP.settings.autotype = not SP.settings.autotype end
+  save()
+  note(SP.settings.autotype and "Auto retyping is on. Enter on an empty line sends your last command again." or "Auto retyping is off.")
+end)
+
 -- Uninstalling: remove the triggers, keys and sounds.
 handler("sysUninstallPackage", function(_, pkg)
   if pkg ~= SP.pkgname then return end
@@ -624,6 +650,7 @@ alias([[^sphelp$]], function()
   echo("spcheck: see if there's an update. spupdate: get new sounds and the newest soundpack.\n")
   echo("spcancel: stop a download. spstatus: what the soundpack has.\n")
   echo("spfolder and a path: use a soundpack folder you already have.\n")
+  echo("autotype: Enter on an empty line sends your last command again, on or off. It starts on.\n")
   echo("links: the last 10 web links. openlink and a number: open one in your browser.\n")
 end)
 
