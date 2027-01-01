@@ -9,7 +9,7 @@
 FrontierSP = FrontierSP or {}
 local SP = FrontierSP
 
-SP.pkgversion = "2.8"
+SP.pkgversion = "2.9"
 SP.pkgname = "FrontierSoundpack"
 SP.pkgurl = "https://raw.githubusercontent.com/jlvp1998/frontier-soundpack/main/mudlet/FrontierSoundpack.mpackage"
 SP.repo = "jlvp1998/frontier-soundpack"
@@ -428,6 +428,9 @@ function SP.tag(kind, arg)
   elseif kind == "reload" then
     -- new sounds were added: get the new sound list (the sounds come when they're needed)
     SP.reloadmap(true)
+  elseif kind == "input" then
+    -- the game is waiting for an answer (a menu, a yes or no, a prompt): Enter on an empty line must go as it is
+    SP.waiting = (arg == "on")
   elseif kind == "musicvol" then
     local n = tonumber(arg)
     if n then
@@ -532,6 +535,7 @@ end)
 
 handler("sysDisconnectionEvent", function()
   SP.sent = false
+  SP.waiting = false
   SP.stopamb()
   SP.stoploops(true)
   SP.amb = nil
@@ -548,13 +552,14 @@ SP.lasttyped = SP.lasttyped or ""
 handler("sysDataSendRequest", function(_, cmd)
   cmd = cmd or ""
   if cmd:match("^%s*$") then
-    if SP.settings.autotype and SP.lasttyped ~= "" then
+    if SP.settings.autotype and SP.lasttyped ~= "" and not SP.waiting then
       denyCurrentSend()
       send(SP.lasttyped)
     end
   else
-    SP.lasttyped = cmd
+    if not SP.waiting then SP.lasttyped = cmd end
   end
+  SP.waiting = false
 end)
 
 alias([[^autotype(?: (on|off))?$]], function()
